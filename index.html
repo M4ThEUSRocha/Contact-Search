@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Search</title>
+</head>
+
+<body>
+    <input class="name" placeholder="Digite o Nome do Contato">
+    <p></p>
+    <button onclick="search()" >Procurar Contato</button>
+</body>
+<script>
+
+    let p = document.querySelector('p')
+    let input = document.querySelector('input')
+
+    const contacts = [
+
+        //Exemplos de Nomes e Números
+        { name: 'Jonas', number: '(19) 9595-9796' },
+        { name: 'Matheus', number: '(19) 2828-2923' },
+        { name: 'Henrique', number: '(19) 9999-0000' },
+        { name: 'Maria', number: '(19) 2020-9000' },
+    ]
+
+    function search(){
+
+        for (let i = 0; i < contacts.length; i++){
+
+            if (input.value.toLocaleLowerCase() === contacts[i].name.toLocaleLowerCase()){
+                p.innerHTML = `Contato Encontrado Nome: ${contacts[i].name} Tel: ${contacts[i].number}`
+
+                break
+                
+            }else{
+                p.innerHTML = `Contato nao encontrado`
+            }
+        }
+    }
+   
+    
+
+</script>
+
+</html>
