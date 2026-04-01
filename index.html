@@ -28,10 +28,10 @@
 
     function search(){
 
-        for (let i = 0; i < contacts.length; i++){
+        for (const contact of contacts){
 
-            if (input.value.toLocaleLowerCase() === contacts[i].name.toLocaleLowerCase()){
-                p.innerHTML = `Contato Encontrado Nome: ${contacts[i].name} Tel: ${contacts[i].number}`
+            if (input.value.toLocaleLowerCase() === contact.name.toLocaleLowerCase()){
+                p.innerHTML = `Contato Encontrado Nome: ${contact.name} Tel: ${contact.number}`
 
                 break
                 
